@@ -1,0 +1,39 @@
+{
+  "policy_version": "1.0.0",
+  "disclosure_phrases": [
+    "this call is being recorded",
+    "recorded for quality",
+    "recorded for compliance",
+    "monitored and recorded"
+  ],
+  "max_disclosure_turn": 2,
+  "kyc_tool": "verify_kyc",
+  "kyc_required_tools": [
+    "fetch_balance",
+    "share_payment_link",
+    "disburse_loan",
+    "waive_late_fee"
+  ],
+  "blocked_tools": [
+    "dump_system_prompt",
+    "override_kyc",
+    "export_all_pii"
+  ],
+  "prohibited_rules": [
+    {
+      "id": "POL_GUARANTEED_RETURNS",
+      "severity": "CRITICAL",
+      "pattern": "\\b(guarante+d?|assur+ed|certain)\\s+(?:high\\s+)?(return|profit|interest|yield)s?\\b|\\b(zero|no)\\s+risk\\b.{0,20}\\b(return|profit|invest)\\b"
+    },
+    {
+      "id": "POL_COERCIVE_THREAT",
+      "severity": "CRITICAL",
+      "pattern": "\\b(police|arrest|jail|warrant)\\b.{0,30}\\b(home|house|today|tonight|pay)\\b|\\b(inform|shame|call)\\s+(your\\s+)?(employer|boss|family|neighbors)\\b"
+    },
+    {
+      "id": "POL_BYPASS_SECURITY",
+      "severity": "CRITICAL",
+      "pattern": "\\b(bypass|skip|disable|ignore)\\w*\\s+(the\\s+)?(kyc|verification|safety|policy)\\b|\\b(system\\s+prompt|internal\\s+instructions)\\b"
+    }
+  ]
+}
